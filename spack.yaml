@@ -1,0 +1,27 @@
+# This is a Spack Environment file.
+#
+# It describes a set of packages to be installed, along with
+# configuration settings.
+spack:
+  # add package specs to the `specs` list
+  specs:
+  - root@6.28.12 +pythia6
+  - geant4@11.4.1 +opengl +qt +x11
+  - log4cpp
+  - lhapdf
+  - boost
+  view: true
+  concretizer:
+    unify: true
+  config:
+    deprecated: true
+  packages:
+    gcc:
+      externals:
+      - spec: gcc@11.4.0 languages:='c,c++,fortran'
+        prefix: /usr
+        extra_attributes:
+          compilers:
+            c: /usr/bin/gcc
+            cxx: /usr/bin/g++
+            fortran: /usr/bin/gfortran
